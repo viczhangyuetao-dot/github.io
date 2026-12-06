@@ -90,7 +90,7 @@ var goodsList = [
   { "no": "1", "name": "菠菜鸡肉牛筋棒3支", "price": 9.9 },
   { "no": "2", "name": "甜菜奶霜火鸡脖1支", "price": 9.9 },
   { "no": "3", "name": "烘干猪唧唧扭扭棒", "price": 8.8 },
-  { "no": "4", "name": "烘干大鸭头（买1送1）", "price": 9.9 },
+  { "no": "4", "name": "椰香南瓜酱牛胯骨1支", "price": 9.9 },
   { "no": "5", "name": "烘干大鸭脖（买1送1）", "price": 8.8 },
   { "no": "6", "name": "冻干猪小弟2支", "price": 8.8 },
   { "no": "7", "name": "烘干大号牛蹄", "price": 7.7 },
@@ -185,6 +185,7 @@ var goodsList = [
   { "no": "96", "name": "冻干鸽子心30g", "price": 8.8 },
   { "no": "97", "name": "沁梨鸭鸭酥25g", "price": 6.9 },
   { "no": "98", "name": "迷迭香脆骨喉管夹心棒40g", "price": 8.8 },
+  { "no": "99", "name": "迷迭香南瓜金元宝30g", "price": 5.9 },
   { "no": "100", "name": "十种菜肉丸子50g", "price": 7.9 },
   { "no": "101", "name": "黑猪巴西莓50g", "price": 9.9 },
   { "no": "102", "name": "鱼籽爆珠主食冻干50g", "price": 7.9 },
@@ -219,8 +220,8 @@ var goodsList = [
   { "no": "131", "name": "黄桃烤奶皮子40g", "price": 8.8 },
   { "no": "132", "name": "荷包蛋羊奶溶豆50g", "price": 9.9 },
   { "no": "133", "name": "鱼油羊奶棒40g", "price": 5.9 },
-  { "no": "134", "name": "鲜食鸭胸120g", "price": 7.9 },
-  { "no": "135", "name": "鲜食鸭胸600g", "price": 36.8 },
+  { "no": "134", "name": "手撕焙鲜鸭小胸120g", "price": 7.9 },
+  { "no": "135", "name": "手撕焙鲜鸭小胸600g", "price": 36.8 },
   { "no": "136", "name": "焙鲜鸡肝300g", "price": 9.9 },
   { "no": "137", "name": "焙鲜鸡肝1000g", "price": 26.8 },
   { "no": "138", "name": "面包超人1支", "price": 6.9 },
@@ -276,7 +277,14 @@ var goodsList = [
   { "no": "188", "name": "鸭肉绕牛扇骨1支", "price": 9.9 },
   { "no": "189", "name": "圣诞牛喉管摇摇乐1支", "price": 7.5 },
   { "no": "190", "name": "圣诞饼干6支", "price": 8.8 },
-  { "no": "191", "name": "圣诞牛皮甜甜圈1支", "price": 9.9 }
+  { "no": "191", "name": "圣诞牛皮甜甜圈1支", "price": 9.9 },
+  { "no": "192", "name": "鸭肉绕鸭掌1支（买3送1）", "price": 8.8 },
+  { "no": "193", "name": "彩虹华夫饼1支", "price": 6.6 },
+  { "no": "194", "name": "芝士三鲜辫3支", "price": 9.9 },
+  { "no": "195", "name": "马肉芽苗佛卡夏5块", "price": 14.8 },
+  { "no": "196", "name": "鳖蛋爆毛粉100g", "price": 12.8 },
+  { "no": "197", "name": "炸虾天妇罗1支", "price": 6.9 },
+  { "no": "198", "name": "草莓走地鸡生骨肉50g", "price": 7.9 }
  ];
 
 var wrapDom = document.getElementById('goodsWrap');
@@ -366,6 +374,11 @@ function saveWord(){
     var day = d.getDate();
     var dateStr = d.getFullYear()+"-"+(m<10?"0"+m:m)+"-"+(day<10?"0"+day:day);
 
+    // 按价格降序排序（不改变原数组）
+    var sortedArr = selectedArr.slice().sort(function(a,b){
+        return b.price - a.price;
+    });
+
     var html = '<html><head>';
     html += '<meta charset="utf-8">';
     html += '<title>货品面单</title>';
@@ -375,8 +388,10 @@ function saveWord(){
     html += '<div style="font-size:8pt;margin-bottom:3px;">制单日期：'+dateStr+'</div><hr size="1">';
     html += '<table width="100%" border="1" cellpadding="2" cellspacing="0" style="font-size:7.5pt;">';
     html += '<tr><th>编号</th><th>品名</th><th>单价</th><th>数</th><th>小计</th></tr>';
-    for(var i=0;i<selectedArr.length;i++){
-        var it = selectedArr[i];
+    
+    // 使用排序后的数组
+    for(var i=0;i<sortedArr.length;i++){
+        var it = sortedArr[i];
         var sub = (it.price*it.count).toFixed(2);
         html += '<tr><td>'+it.no+'</td><td>'+it.name+'</td><td>'+it.price+'</td><td>'+it.count+'</td><td>'+sub+'</td></tr>';
     }
